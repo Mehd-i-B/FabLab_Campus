@@ -1,1 +1,0 @@
-Lundi, j'ai été affecté au rôle de la conception du site web en PHP de l'atelier. J'ai conçu un croquis du site côté front-end, ainsi qu'un diagramme de séquence pour le fonctionnement back-end du site. Croquis incomplet et diagramme presque achevé.
