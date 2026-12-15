@@ -1,0 +1,13 @@
+# Clés et mots de passe
+*.key
+.env
+config.php
+
+# Données personnelles et sauvegardes
+*.csv
+sauvegarde*.sql
+
+# Fichiers temporaires
+~$*
+.DS_Store
+Thumbs.db
