@@ -34,3 +34,7 @@ La doc du serveur Windows et le code du site ne sont pas encore dans le dépôt.
 3. Un autre membre relit avant de fusionner.
 
 Ne jamais mettre sur GitHub : mots de passe, clés privées (`.key`), fichiers `.csv` avec des données personnelles.
+
+## Utilisation de l'IA
+
+Nous nous sommes aidés d'une IA (Claude) pour ranger le dépôt, rédiger une partie de la documentation et résoudre certains problèmes techniques.
