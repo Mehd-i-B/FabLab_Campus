@@ -18,6 +18,7 @@ On met en place l'informatique d'un atelier d'impression 3D : un site web avec s
 
 - `docs/` : la documentation technique
   - [Serveur Linux](docs/serveur-linux.md)
+  - [Serveur Linux : mise à jour du 16 décembre](docs/serveur-linux-maj-2026-12-16.md)
   - [Base de données](docs/base-de-donnees.md)
   - [Réseau](docs/reseau.md)
 - `diagrammes/` : [MCD](diagrammes/MCD.pdf), [MLD](diagrammes/MLD.pdf), [séquence](diagrammes/sequence.pdf), [réseau](diagrammes/reseau.png)

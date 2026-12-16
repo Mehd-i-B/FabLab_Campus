@@ -136,3 +136,7 @@ restorecon -Rv /var/www/html
 
 - [ ] Créer un utilisateur non administrateur et désactiver la connexion SSH de `root`
 - [ ] Changer tous les mots de passe par défaut
+
+## Mise à jour du 16 décembre
+
+La suite du travail (intranet et extranet, pare-feu, SSH par clé, fail2ban, LVM, PHP 8.6) est dans la [mise à jour du 16 décembre](serveur-linux-maj-2026-12-16.md).
