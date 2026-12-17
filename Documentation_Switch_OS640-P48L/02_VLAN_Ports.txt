@@ -1,0 +1,128 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 09:10:38 =~=~=~=~=~=~=~=~=~=~=~=
+
+-> show vlan
+                              stree                 mble   src        
+ vlan  type  admin   oper   1x1   flat   auth   ip   tag   lrn   name
+-----+-----+------+------+------+------+----+-----+-----+------+----------
+   1    std   on    off     on    on     off   off   off     on   VLAN 1                          
+  10    std   on     on     on    on     off    on   off     on   SERVEURS-WIN                    
+  20    std   on     on     on    on     off    on   off     on   SERVEURS-LINUX                  
+  30    std   on     on     on    on     off    on   off     on   POSTES-ATELIER                  
+  40    std   on    off     on    on     off    on   off     on   EQUIPEMENTS                     
+  50    std   on    off     on    on     off    on   off     on   VISITEURS                       
+  99    std   on    off     on    on     off    on   off     on   MGMT                            
+
+-> show vlan port
+ vlan   port     type      status
+------+-------+---------+-------------
+    1    1/11   default     inactive
+    1    1/12   default     inactive
+    1    1/13   default     inactive
+    1    1/14   default     inactive
+    1    1/15   default     inactive
+    1    1/16   default     inactive
+    1    1/17   default     inactive
+    1    1/18   default     inactive
+    1    1/19   default     inactive
+    1    1/20   default     inactive
+    1    1/21   default     inactive
+    1    1/22   default     inactive
+    1    1/23   default     inactive
+    1    1/24   default     inactive
+    1    1/25   default     inactive
+    1    1/26   default     inactive
+    1    1/27   default     inactive
+    1    1/28   default     inactive
+    1    1/29   default     inactive
+    1    1/30   default     inactive
+    1    1/31   default     inactive
+    1    1/32   default     inactive
+    1    1/33   default     inactive
+    1    1/34   default     inactive
+    1    1/35   default     inactive
+    1    1/36   default     inactive
+    1    1/37   default     inactive
+    1    1/38   default     inactive
+    1    1/39   default     inactive
+    1    1/40   default     inactive
+    1    1/41   default     inactive
+    1    1/42   default     inactive
+    1    1/43   default     inactive
+    1    1/44   default     inactive
+    1    1/45   default     inactive
+    1    1/46   default     inactive
+    1    1/48   default     inactive
+    1    1/49   default     inactive
+    1    1/50   default     inactive
+   10    1/1    default   forwarding
+   20    1/2    default   forwarding
+   30    1/3    default     inactive
+   30    1/4    default   forwarding
+   30    1/5    default     inactive
+   30    1/6    default     inactive
+   40    1/7    default     inactive
+   40    1/8    default     inactive
+   50    1/9    default     inactive
+   50    1/10   default     inactive
+   99    1/47   default     inactive
+
+-> show interfaces status
+                       DETECTED           CONFIGURED
+Slot/ AutoNego  Speed Duplex Hybrid  Speed   Duplex Hybrid  Trap
+Port           (Mbps)         Type   (Mbps)         Mode   LinkUpDown
+-----+--------+------+------+------+--------+------+------+------
+ 1/1   Enable    100   Full    NA      Auto   Auto    NA      -  
+ 1/2   Enable    100   Full    NA      Auto   Auto    NA      -  
+ 1/3   Enable    -      -      -       Auto   Auto    NA      -  
+ 1/4   Enable    100   Full    NA      Auto   Auto    NA      -  
+ 1/5   Enable    -      -      -       Auto   Auto    NA      -  
+ 1/6   Enable    -      -      -       Auto   Auto    NA      -  
+ 1/7   Enable    -      -      -       Auto   Auto    NA      -  
+ 1/8   Enable    -      -      -       Auto   Auto    NA      -  
+ 1/9   Enable    -      -      -       Auto   Auto    NA      -  
+ 1/10  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/11  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/12  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/13  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/14  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/15  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/16  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/17  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/18  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/19  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/20  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/21  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/22  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/23  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/24  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/25  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/26  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/27  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/28  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/29  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/30  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/31  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/32  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/33  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/34  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/35  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/36  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/37  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/38  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/39  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/40  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/41  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/42  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/43  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/44  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/45  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/46  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/47  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/48  Enable    -      -      -       Auto   Auto    NA      -  
+ 1/49  Enable    -      -      -        1000  Full    NA      -  
+ 1/50  Enable    -      -      -        1000  Full    NA      -  
+
+FF - ForcedFiber PF - PreferredFiber  F - Fiber
+FC - ForcedCopper PC - PreferredCopper C - Copper
+
+-> 

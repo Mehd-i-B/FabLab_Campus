@@ -1,0 +1,49 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 09:13:09 =~=~=~=~=~=~=~=~=~=~=~=
+
+-> show ip interface
+Total 7 interfaces
+             Name                   IP Address     Subnet Mask   Status Forward  Device
+--------------------------------+---------------+---------------+------+-------+--------
+Loopback                         127.0.0.1       255.0.0.0           UP      NO Loopback
+MGMT                             192.168.99.2    255.255.255.0     DOWN      NO vlan 99 
+vlan10                           192.168.10.1    255.255.255.0       UP     YES vlan 10 
+vlan20                           192.168.20.1    255.255.255.0       UP     YES vlan 20 
+vlan30                           192.168.30.1    255.255.255.0       UP     YES vlan 30 
+vlan40                           192.168.40.1    255.255.255.0     DOWN      NO vlan 40 
+vlan50                           192.168.50.1    255.255.255.0     DOWN      NO vlan 50 
+
+-> show ip route
+
+ + = Equal cost multipath routes
+ Total 4 routes
+
+  Dest Address      Subnet Mask       Gateway Addr      Age       Protocol 
+------------------+-----------------+-----------------+---------+-----------
+  127.0.0.1         255.255.255.255   127.0.0.1         01:32:08  LOCAL
+  192.168.10.0      255.255.255.0     192.168.10.1      01:18:27  LOCAL
+  192.168.20.0      255.255.255.0     192.168.20.1      00:00:04  LOCAL
+  192.168.30.0      255.255.255.0     192.168.30.1      00:10:55  LOCAL
+
+
+-> show arp
+
+Total 2 arp entries
+ Flags (P=Proxy, V=VRRP)
+
+ IP Addr           Hardware Addr       Type       Flags   Port     Interface   Name
+-----------------+-------------------+----------+-------+--------+-----------+----------
+ 192.168.10.10     00:15:5d:00:c6:03   DYNAMIC                1/1  vlan 10                                     
+ 192.168.30.2      04:7c:16:a5:c3:8f   DYNAMIC                1/4  vlan 30                                     
+
+
+-> show ntp client
+Current time:                   Wed, Dec 16 2026  8:14:00.705 (UTC),
+Last NTP update:                Wed, Dec 16 2026  8:13:33.405 (UTC),
+Server reference:               192.168.10.10,
+Client mode:                    enabled,
+Broadcast client mode:          disabled,
+Broadcast delay (microseconds): 4000,
+Server qualification:           synchronized
+
+
+-> 
