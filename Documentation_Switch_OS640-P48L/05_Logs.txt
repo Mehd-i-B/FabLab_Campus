@@ -1,4 +1,4 @@
-=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 09:24:45 =~=~=~=~=~=~=~=~=~=~=~=
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 12:05:08 =~=~=~=~=~=~=~=~=~=~=~=
 
 -> show log swlog
 Displaying file contents for '/flash/swlog2.log'
@@ -849,7 +849,7 @@ SUN DEC 31 03:10:18 2000    CSM-CHASSIS   alert == CSM == loading partmapp.lnk f
 SUN DEC 31 03:10:18 2000    CSM-CHASSIS   alert == CSM == loading snmp_agent.lnk from /flash/working/KFbase.img 
 SUN DEC 31 03:10:23 2000    CSM-CHASSIS   alert == CSM == loading session_manager.lnk from /flash/working/KFbase.img 
 Displaying file contents for '/flash/swlog1.log'
-FILEID: fileName[/flash/swlog1.log], endPtr[34256],  configSize[64000], mode[1]
+FILEID: fileName[/flash/swlog1.log], endPtr[44718],  configSize[64000], mode[1]
 Time Stamp               Application    Level   Log Message
 ------------------------+--------------+-------+--------------------------------
 SUN DEC 31 03:10:28 2000    CSM-CHASSIS   alert == CSM == loading license_management.lnk from /flash/working/KFbase.img 
@@ -1320,462 +1320,146 @@ FRI DEC 31 01:02:27 1999    HSM-CHASSIS warning == HSM == NI [1] Request NI moni
 FRI DEC 31 01:02:32 1999          MIPGW    info === stp === stpNewRoot trap generated
 FRI DEC 31 01:02:33 1999          MIPGW    info === stp === stpNewRoot trap generated
 FRI DEC 31 01:02:34 1999          MIPGW    info === stp === stpNewRoot trap generated
-
--> show history
-1 show system
-2 show chassis
-3 show running-directory
-4 show system
-5 show chassis
-6 show hardware info
-7 show microcode
-8 show running-directory
-9 show vlan
-10 show vlan port
-11 show interfaces status
-12 show ip interface
-13 show ip route
-14 show arp
-15 show ntp client
-16 show port-security
-17 port-security 1/7 enable
-18 port-security 1/7 admin-status enable
-19 port-security 1/8 admin-status enable
-20 show port-security
-21 show port-security
-22 show spantree
-23 show spantree ports
-24 show ip service
-25 show session config
-26 show user
-27 show aaa authentication
-28 show log swlog
-29 show history
-
--> show command-log status
-CLI command logging : Disable
-
--> show command-log
-Command : rm network\userPrivPasswordTable
-  UserName : admin
-  Date     : SUN DEC 31 01:07:10 
-  Ip Addr  : console
-  Result   : ERROR: /flash/network/userPrivPasswordTable doesn't seem to exist.
-
-
-Command : rm network\userTable*
-  UserName : admin
-  Date     : SUN DEC 31 01:07:10 
-  Ip Addr  : console
-  Result   : SUCCESS
-
-Command : rm certified\boot.cfg
-  UserName : admin
-  Date     : SUN DEC 31 01:07:10 
-  Ip Addr  : console
-  Result   : SUCCESS
-
-Command : rm working\boot.cfg
-  UserName : admin
-  Date     : SUN DEC 31 01:07:09 
-  Ip Addr  : console
-  Result   : SUCCESS
-
-Command : command-log enable
-  UserName : admin
-  Date     : MON SEP 05 10:40:04 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : qos apply
-  UserName : admin
-  Date     : TUE APR 19 10:40:12 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy service HTTPS
-  UserName : admin
-  Date     : TUE APR 19 10:40:11 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy service HTTP
-  UserName : admin
-  Date     : TUE APR 19 10:40:11 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy service group HTTP_HTTPS
-  UserName : admin
-  Date     : TUE APR 19 10:40:11 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule Citrix precedence 701
-  UserName : admin
-  Date     : TUE APR 19 10:40:11 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule Intranet_IBONet precedence 702 condition Intranet_IBONet action af21
-  UserName : admin
-  Date     : TUE APR 19 10:40:10 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule Intranet_NetProjekt precedence 702 condition Intranet_NetProjekt action af21
-  UserName : admin
-  Date     : TUE APR 19 10:40:10 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule Intranet_KMS precedence 702 condition Intranet_KMS action af21
-  UserName : admin
-  Date     : TUE APR 19 10:40:10 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule Intranet precedence 702
-  UserName : admin
-  Date     : TUE APR 19 10:40:10 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition Intranet_IBONet source network group MueBa-Netze destination ip 10.14.1.124 destination tcp port 80
-  UserName : admin
-  Date     : TUE APR 19 10:40:10 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition Intranet_NetProjekt source network group MueBa-Netze destination ip 10.14.1.123 destination tcp port 80
-  UserName : admin
-  Date     : TUE APR 19 10:40:09 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition Intranet_KMS source network group MueBa-Netze destination ip 10.27.1.86 destination tcp port 8080
-  UserName : admin
-  Date     : TUE APR 19 10:40:09 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition Intranet source network group MueBa-Netze destination ip 10.27.1.90 destination tcp port 80
-  UserName : admin
-  Date     : TUE APR 19 10:40:09 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition Intranet no service group
-  UserName : admin
-  Date     : TUE APR 19 10:40:09 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : qos apply
-  UserName : admin
-  Date     : TUE APR 19 09:42:53 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule SNMP_Monitoring-2 precedence 800
-  UserName : admin
-  Date     : TUE APR 19 09:42:53 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule SNMP_Monitoring-1 precedence 800
-  UserName : admin
-  Date     : TUE APR 19 09:42:53 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy condition VoIP-IKE
-  UserName : admin
-  Date     : TUE APR 19 09:42:53 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy condition VoIP-DHCP
-  UserName : admin
-  Date     : TUE APR 19 09:42:52 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy rule VoIP-DHCP
-  UserName : admin
-  Date     : TUE APR 19 09:42:52 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy rule VoIP-IKE
-  UserName : admin
-  Date     : TUE APR 19 09:42:52 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : qos apply
-  UserName : admin
-  Date     : WED APR 06 16:27:03 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule SNMP_Monitoring-2 condition SNMP_Monitoring-2 action af41
-  UserName : admin
-  Date     : WED APR 06 16:27:03 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule SNMP_Monitoring-1 condition SNMP_Monitoring-1 action af41
-  UserName : admin
-  Date     : WED APR 06 16:27:03 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition SNMP_Monitoring-2 destination ip 10.27.0.28
-  UserName : admin
-  Date     : WED APR 06 16:27:03 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition SNMP_Monitoring-1 source ip 10.27.0.28
-  UserName : admin
-  Date     : WED APR 06 16:27:02 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy condition agree_MIAMI_SB
-  UserName : admin
-  Date     : WED APR 06 16:27:02 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy rule agree_MIAMI_SB
-  UserName : admin
-  Date     : WED APR 06 16:27:02 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule agree_SB precedence 800 condition agree_SB action af41
-  UserName : admin
-  Date     : WED APR 06 16:27:02 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_SB source network group MueBa-Netze destination ip 10.1.0.0 mask 255.255.0.0 service group agree_SB
-  UserName : admin
-  Date     : WED APR 06 16:27:02 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service group agree_SB TCP_1093-1094 TCP_3030 TCP_3035 TCP_5410 TCP_55300-55301 TCP_55304-55305 TCP_55310-55313
-  UserName : admin
-  Date     : WED APR 06 16:27:01 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_55310-55313 destination tcp port 55310-55313
-  UserName : admin
-  Date     : WED APR 06 16:27:01 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_55304-55305 destination tcp port 55304-55305
-  UserName : admin
-  Date     : WED APR 06 16:27:01 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_55300-55301 destination tcp port 55300-55301
-  UserName : admin
-  Date     : WED APR 06 16:27:01 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_5410 destination tcp port 5410
-  UserName : admin
-  Date     : WED APR 06 16:27:00 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_3035 destination tcp port 3035
-  UserName : admin
-  Date     : WED APR 06 16:27:00 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_3030 destination tcp port 3030
-  UserName : admin
-  Date     : WED APR 06 16:27:00 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_1093-1094 destination tcp port 1093-1094
-  UserName : admin
-  Date     : WED APR 06 16:27:00 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_MIAMI_SSO service TCP_8890-8893
-  UserName : admin
-  Date     : WED APR 06 16:27:00 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_MIAMI_SSO no destination tcp port
-  UserName : admin
-  Date     : WED APR 06 16:26:59 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_8890-8893 destination tcp port 8890-8893
-  UserName : admin
-  Date     : WED APR 06 16:26:59 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_BAP source network group MueBa-Netze destination ip 10.1.0.0 mask 255.255.0.0 destination tcp port 1083
-  UserName : admin
-  Date     : WED APR 06 16:26:59 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : qos apply
-  UserName : admin
-  Date     : MON FEB 01 15:51:21 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule agree_KSC_SIPServer precedence 800 condition agree_KSC_SIPServer action af41
-  UserName : admin
-  Date     : MON FEB 01 15:51:20 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_KSC_SIPServer source network group MueBa-Netze destination ip 10.253.0.0 mask 255.255.0.0 service group agree_KSC_SIPServer
-  UserName : admin
-  Date     : MON FEB 01 15:51:20 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service group agree_KSC_SIPServer TCP_3000-3010 TCP_3011-3020 TCP_3040-3099
-  UserName : admin
-  Date     : MON FEB 01 15:51:20 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_3040-3099 destination tcp port 3040-3099
-  UserName : admin
-  Date     : MON FEB 01 15:51:20 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_3011-3020 destination tcp port 3011-3020
-  UserName : admin
-  Date     : MON FEB 01 15:51:20 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_3000-3010 destination tcp port 3000-3010
-  UserName : admin
-  Date     : MON FEB 01 15:51:19 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule agree_KSC_KonfigServer precedence 800 condition agree_KSC_KonfigServer action af41
-  UserName : admin
-  Date     : MON FEB 01 15:51:19 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_KSC_KonfigServer source network group MueBa-Netze destination ip 10.253.0.0 mask 255.255.0.0 destination tcp port 2020
-  UserName : admin
-  Date     : MON FEB 01 15:51:19 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule agree_KSC_ReportingServer precedence 800 condition agree_KSC_ReportingServer action af41
-  UserName : admin
-  Date     : MON FEB 01 15:51:18 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_KSC_ReportingServer source network group MueBa-Netze destination ip 10.253.0.0 mask 255.255.0.0 service group agree_KSC_ReportingServer
-  UserName : admin
-  Date     : MON FEB 01 15:51:18 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service group agree_KSC_ReportingServer TCP_3420 TCP_3430
-  UserName : admin
-  Date     : MON FEB 01 15:51:18 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_3430 destination tcp port 3430
-  UserName : admin
-  Date     : MON FEB 01 15:51:18 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy service TCP_3420 destination tcp port 3420
-  UserName : admin
-  Date     : MON FEB 01 15:51:18 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule agree_KSC_CCPulse_Statistik precedence 800 condition agree_KSC_CCPulse_Statistik action af41
-  UserName : admin
-  Date     : MON FEB 01 15:51:17 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_KSC_CCPulse_Statistik source network group MueBa-Netze destination ip 10.253.0.0 mask 255.255.0.0 destination tcp port 3424
-  UserName : admin
-  Date     : MON FEB 01 15:51:17 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule agree_KSC_LocalControlAgents precedence 800 condition agree_KSC_LocalControlAgents action af41
-  UserName : admin
-  Date     : MON FEB 01 15:51:17 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_KSC_LocalControlAgents source network group MueBa-Netze destination ip 10.253.0.0 mask 255.255.0.0 destination tcp port 4999
-  UserName : admin
-  Date     : MON FEB 01 15:51:17 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy rule agree_KSC_CCPulse_Datenbank precedence 800 condition agree_KSC_CCPulse_Datenbank action af41
-  UserName : admin
-  Date     : MON FEB 01 15:51:16 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : policy condition agree_KSC_CCPulse_Datenbank source network group MueBa-Netze destination ip 10.253.0.0 mask 255.255.0.0 destination tcp port 4072
-  UserName : admin
-  Date     : MON FEB 01 15:51:16 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy condition agree_KSC
-  UserName : admin
-  Date     : MON FEB 01 15:51:16 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : no policy rule agree_KSC
-  UserName : admin
-  Date     : MON FEB 01 15:51:16 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
-Command : command-log enable
-  UserName : admin
-  Date     : MON FEB 01 15:51:16 
-  Ip Addr  : 10.27.32.198
-  Result   : SUCCESS
-
+WED DEC 16 09:31:07 2026    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 14 time = 15000 
+WED DEC 16 09:31:07 2026    CSM-CHASSIS    info == CSM == CERTIFYing software process started 
+WED DEC 16 09:31:07 2026    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 18 time = 800000 
+WED DEC 16 09:31:07 2026    CSM-CHASSIS    info == CSM == Setting CERTIFY Timeout for 800 seconds
+ 
+WED DEC 16 09:31:07 2026    CSM-CHASSIS    info == CSM == CERTIFY process completed successfully 
+WED DEC 16 09:56:00 2026             IP    info 1/0 duplicate IP address 192.168.99.2 from port 1/47 eth addr 00e04c:680109
+WED DEC 16 10:57:22 2026             IP    info 1/0 duplicate IP address 192.168.99.2 from port 1/47 eth addr 00e04c:680109
+WED DEC 16 11:21:52 2026    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 14 time = 15000 
+WED DEC 16 11:21:52 2026    CSM-CHASSIS    info == CSM == CERTIFYing software process started 
+WED DEC 16 11:21:52 2026    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 18 time = 800000 
+WED DEC 16 11:21:52 2026    CSM-CHASSIS    info == CSM == Setting CERTIFY Timeout for 800 seconds
+ 
+WED DEC 16 11:21:53 2026    CSM-CHASSIS    info == CSM == CERTIFY process completed successfully 
+FRI DEC 31 01:00:13 1999         SYSTEM    info Switch Logging device '/flash/swlog1.log' enabled for output
+FRI DEC 31 01:00:13 1999         SYSTEM    info Switch Logging device '/flash/swlog2.log' enabled for output
+FRI DEC 31 01:00:14 1999    CSM-CHASSIS    info Unit is a Lite OS6450 24 or 48 port model!
+FRI DEC 31 01:00:14 1999    CSM-CHASSIS    info Checksum already available!
+FRI DEC 31 01:00:14 1999         SYSTEM    info cmm_random_init OK
+FRI DEC 31 01:00:14 1999         SYSTEM    info batch_entropy_process called 
+FRI DEC 31 01:00:26 1999         SYSTEM    info Switch Logging device '/dev/console' enabled for output
+FRI DEC 31 01:00:26 1999    CSM-CHASSIS    info == CSM == === Chassis Supervision Starting Up === 
+FRI DEC 31 01:01:26 1999    CSM-CHASSIS    info == CSM == APP MONITORING ON 
+FRI DEC 31 01:01:26 1999    CSM-CHASSIS   alert == CSM == P54 =========> This CMM is Role: 1 
+FRI DEC 31 01:01:26 1999    CSM-CHASSIS    info == CSM == ===== THIS STACK(1) IS PRIMARY ===== 
+FRI DEC 31 01:01:34 1999    CSM-CHASSIS   alert == CSM == loading config_manager.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:34 1999    CSM-CHASSIS   alert == CSM == loading mip_gateway.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:35 1999    CSM-CHASSIS   alert == CSM == loading port_management.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:35 1999    CSM-CHASSIS   alert == CSM == loading port_state_manager.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:35 1999    CSM-CHASSIS   alert == CSM == loading vlan_management.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:35 1999    HSM-CHASSIS    info T1:Ni Insertion detected on slot 1
+FRI DEC 31 01:01:36 1999    HSM-CHASSIS    info ==== HSM === Power Supply 1 is OPERATIONAL
+FRI DEC 31 01:01:36 1999    CSM-CHASSIS   alert == CSM == loading trap_manager.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:39 1999    CSM-CHASSIS   alert == CSM == loading stack_manager.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:39 1999    CSM-CHASSIS   alert == CSM == loading partmapp.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:39 1999    CSM-CHASSIS   alert == CSM == loading snmp_agent.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:44 1999    CSM-CHASSIS   alert == CSM == loading session_manager.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:49 1999    CSM-CHASSIS   alert == CSM == loading license_management.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:49 1999    CSM-CHASSIS   alert == CSM == loading remote_config.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:49 1999    CSM-CHASSIS   alert == CSM == loading openssh.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:50 1999    CSM-CHASSIS   alert == CSM == loading ssApp.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:50 1999    CSM-CHASSIS   alert == CSM == loading ftpSrv.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:50 1999    CSM-CHASSIS   alert == CSM == loading ntp_client.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:50 1999    CSM-CHASSIS   alert == CSM == loading lanpower.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:50 1999    CSM-CHASSIS   alert == CSM == loading telnetdaemon.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:50 1999    CSM-CHASSIS   alert == CSM == loading health_monitor.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:50 1999    CSM-CHASSIS   alert == CSM == loading rmon.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:50 1999    CSM-CHASSIS   alert == CSM == loading esm_driver.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:51 1999    CSM-CHASSIS   alert == CSM == loading source_learning.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:51 1999    CSM-CHASSIS   alert == CSM == loading spanning_tree.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:51 1999      INTERFACE    info Got connection from slot 1:19 
+FRI DEC 31 01:01:51 1999    CSM-CHASSIS   alert == CSM == loading saa.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:51 1999    CSM-CHASSIS   alert == CSM == loading erp.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:51 1999    CSM-CHASSIS   alert == CSM == loading 8021q.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:52 1999      INTERFACE    info Got connection from slot 1:111 
+FRI DEC 31 01:01:52 1999    CSM-CHASSIS   alert == CSM == loading vlan_stacking.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:52 1999    CSM-CHASSIS   alert == CSM == loading group_mobility.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:52 1999    CSM-CHASSIS   alert == CSM == loading port_mapping.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:52 1999    CSM-CHASSIS   alert == CSM == loading link_aggregation.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:53 1999    CSM-CHASSIS   alert == CSM == loading amap.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:53 1999    CSM-CHASSIS   alert == CSM == loading adjacency_protocol.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:53 1999    CSM-CHASSIS   alert == CSM == loading portMirMon.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:53 1999    CSM-CHASSIS   alert == CSM == loading ipedr.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:53 1999    CSM-CHASSIS   alert == CSM == loading ip6edr.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:53 1999    CSM-CHASSIS   alert == CSM == loading web.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:54 1999            WEB    info WebView SSL/RSA file-based certificate set-up successful!
+FRI DEC 31 01:01:54 1999    CSM-CHASSIS   alert == CSM == loading aaa.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:55 1999    CSM-CHASSIS   alert == CSM == loading avlan.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:55 1999    CSM-CHASSIS   alert == CSM == loading onex.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:56 1999    CSM-CHASSIS   alert == CSM == loading ipx.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:56 1999    CSM-CHASSIS   alert == CSM == loading vrrp.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:56 1999    CSM-CHASSIS   alert == CSM == loading QoS.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:57 1999    CSM-CHASSIS   alert == CSM == loading udp_relay.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:57 1999    CSM-CHASSIS   alert == CSM == loading ipms.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:58 1999    CSM-CHASSIS   alert == CSM == loading openflow.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:01:58 1999    CSM-CHASSIS   alert == CSM == loading ethernet_oam.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:02:00 1999    CSM-CHASSIS   alert == CSM == loading dhlaa.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:02:00 1999    CSM-CHASSIS   alert == CSM == loading dhcpSrv.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:02:01 1999    DHCP-SERVER   alarm Load initial policy file failed.  Error=13893637
+FRI DEC 31 01:02:01 1999    DHCP-SERVER   alarm Cannot open QDHCP configuration file: /flash/switch/dhcpd.conf.  Error=13893637
+FRI DEC 31 01:02:01 1999    DHCP-SERVER   alarm Cannot open QDHCP configuration file: /flash/switch/dhcpd.conf.lastgood.  Error=
+FRI DEC 31 01:02:01 1999    DHCP-SERVER   alarm [Count.]13893637
+FRI DEC 31 01:02:01 1999    CSM-CHASSIS   alert == CSM == loading ssp.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:02:01 1999    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 6 time = 30000 
+FRI DEC 31 01:02:02 1999    CSM-CHASSIS   alert == CSM == loading iprm.lnk from /flash/working/KFbase.img 
+FRI DEC 31 01:02:03 1999    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 8 time = 20000 
+FRI DEC 31 01:02:06 1999         CONFIG   error Errors found in boot configuration
++++ File /flash/boot.cfg.1.err created
+FRI DEC 31 01:02:06 1999    CCM-CHASSIS    info === CCM === csCcmEoicFunc: send CCM_CSM_EOIC OK 
+FRI DEC 31 01:02:06 1999    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 9 time = 40000 
+FRI DEC 31 01:02:06 1999    HSM-CHASSIS    info == HSM == Pri, T3EndInitConf() recv EOIC, preEoic=0 snapshot: F 
+FRI DEC 31 01:02:06 1999    HSM-CHASSIS    info == HSM == ===> pre eoic 
+FRI DEC 31 01:02:06 1999    HSM-CHASSIS    info == HSM == T6broadcast ni 1, state CS_NI_POWERED poweroff 0  
+FRI DEC 31 01:02:08 1999    CSM-CHASSIS   alert == CSM == Running software version: Alcatel-Lucent OS6450-P48L 6.6.5.77.R02 Ser
+FRI DEC 31 01:02:08 1999    CSM-CHASSIS   alert [Count.]vice Release, April 20, 2015. 
+FRI DEC 31 01:02:08 1999    CSM-CHASSIS    info == CSM == CMM startup completed 
+FRI DEC 31 01:02:08 1999             GM    info EOIC RX
+FRI DEC 31 01:02:08 1999            CLI    info Starting new CLI console session
+FRI DEC 31 01:02:08 1999           VLAN    info VMC: Got connection from slot 65
+FRI DEC 31 01:02:08 1999             GM    info GMC: Got connection from slot 65, connIdx 0
+FRI DEC 31 01:02:08 1999           VLAN    info MVRP_DUMMY_MSGID message received from NI, otherEnd = 8
+FRI DEC 31 01:02:08 1999       LANPOWER    info Power Supply #1 Present(0x60a0)!
+FRI DEC 31 01:02:08 1999       LANPOWER    info 48v Present(0x1)!
+FRI DEC 31 01:02:08 1999       LANPOWER    info Power Supply #1 Up(0x60a0)!
+FRI DEC 31 01:02:11 1999    HSM-CHASSIS    info == HSM == NiNsmT1: NI STATE Rcvd (sl: 1), MsgFlag: 0  Local T.O. Flag: 0 
+FRI DEC 31 01:02:11 1999    HSM-CHASSIS    info == HSM == NI UP Received from driver (sl =1) 
+FRI DEC 31 01:02:11 1999    HSM-CHASSIS    info == HSM == csHsmUtilNiCtxBrdSend() nsm CS_HSM_NSM_ST_OP, poweroff 0 Ni1 
+FRI DEC 31 01:02:11 1999           VLAN    info CS_NI_UP msg received for slot 1 cfgState 1
+FRI DEC 31 01:02:11 1999           VLAN    info CS_NI_UP InTakeover 0 vmcPrimaryCmm 1 NiDownRx 0
+FRI DEC 31 01:02:11 1999           VLAN    info VMC: Sent Ok for slot 1
+FRI DEC 31 01:02:11 1999             GM    info NI_UP 1
+FRI DEC 31 01:02:11 1999             GM    info GMC: Sent Ok for slot 1
+FRI DEC 31 01:02:11 1999        LINKAGG    info EVT board up received slot 1 slice 0 unlike 1 recover 0 
+FRI DEC 31 01:02:12 1999           VLAN    info Sent VM_CFG_RQT_DONE msg
+FRI DEC 31 01:02:12 1999           VLAN    info Rx VM_CFG_ACK_DONE msg from slot 1
+FRI DEC 31 01:02:12 1999           VLAN    info Tx VM_CFG_ACT_DONE to slot 1
+FRI DEC 31 01:02:28 1999    HSM-CHASSIS warning == HSM ==  RECEIVED NI_READY [1] from ESMDRV ... 
+FRI DEC 31 01:02:28 1999    HSM-CHASSIS    info == HSM == Rcvd Ni1 READY from driver) 
+FRI DEC 31 01:02:28 1999    HSM-CHASSIS    info == HSM == csHsmUtilNiCtxBrdSend() nsm CS_HSM_NSM_ST_OP, poweroff 0 Ni1 
+FRI DEC 31 01:02:28 1999    HSM-CHASSIS    info == HSM == Clearing T.O. Flag on NI 1 when NI STATE READY 
+FRI DEC 31 01:02:28 1999      INTERFACE    info RX CS_NI_READY NI 1 
+FRI DEC 31 01:02:28 1999      INTERFACE    info  NIs are ready 
+FRI DEC 31 01:02:28 1999    HSM-CHASSIS warning == HSM == NI [1] Request NI monitoring Start.. 
+FRI DEC 31 01:02:32 1999          MIPGW    info === stp === stpNewRoot trap generated
+FRI DEC 31 01:02:33 1999          MIPGW    info === stp === stpNewRoot trap generated
+FRI DEC 31 01:02:34 1999          MIPGW    info === stp === stpNewRoot trap generated
+THU DEC 17 11:38:50 2026    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 14 time = 15000 
+THU DEC 17 11:38:50 2026    CSM-CHASSIS    info == CSM == CERTIFYing software process started 
+THU DEC 17 11:38:50 2026    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 18 time = 800000 
+THU DEC 17 11:38:50 2026    CSM-CHASSIS    info == CSM == Setting CERTIFY Timeout for 800 seconds
+ 
+THU DEC 17 11:38:51 2026    CSM-CHASSIS    info == CSM == CERTIFY process completed successfully 
+THU DEC 17 11:41:42 2026    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 14 time = 15000 
+THU DEC 17 11:41:42 2026    CSM-CHASSIS    info == CSM == CERTIFYing software process started 
+THU DEC 17 11:41:42 2026    CSM-CHASSIS   alert == CSM == csCsmMainTimerSet : CmmState = 18 time = 800000 
+THU DEC 17 11:41:42 2026    CSM-CHASSIS    info == CSM == Setting CERTIFY Timeout for 800 seconds
+ 
+THU DEC 17 11:41:43 2026    CSM-CHASSIS    info == CSM == CERTIFY process completed successfully 
+THU DEC 17 11:53:57 2026        SESSION    info [SES] Authentication failed: Session 0, access type Console
+THU DEC 17 11:53:57 2026        SESSION    info [SES] Session 0, user "admin "
+THU DEC 17 11:53:57 2026        SESSION    info [SES] Session 0, IP address 0.0.0.0
 
 -> 
