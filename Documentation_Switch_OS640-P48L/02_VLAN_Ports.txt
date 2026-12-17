@@ -1,5 +1,5 @@
-=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 09:10:38 =~=~=~=~=~=~=~=~=~=~=~=
-
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 11:53:51 =~=~=~=~=~=~=~=~=~=~=~=
+  
 -> show vlan
                               stree                 mble   src        
  vlan  type  admin   oper   1x1   flat   auth   ip   tag   lrn   name
@@ -7,24 +7,14 @@
    1    std   on    off     on    on     off   off   off     on   VLAN 1                          
   10    std   on     on     on    on     off    on   off     on   SERVEURS-WIN                    
   20    std   on     on     on    on     off    on   off     on   SERVEURS-LINUX                  
-  30    std   on     on     on    on     off    on   off     on   POSTES-ATELIER                  
+  30    std   on    off     on    on     off    on   off     on   POSTES-ATELIER                  
   40    std   on    off     on    on     off    on   off     on   EQUIPEMENTS                     
-  50    std   on    off     on    on     off    on   off     on   VISITEURS                       
+  50    std   on     on     on    on     off    on   off     on   VISITEURS                       
   99    std   on    off     on    on     off    on   off     on   MGMT                            
 
 -> show vlan port
  vlan   port     type      status
 ------+-------+---------+-------------
-    1    1/11   default     inactive
-    1    1/12   default     inactive
-    1    1/13   default     inactive
-    1    1/14   default     inactive
-    1    1/15   default     inactive
-    1    1/16   default     inactive
-    1    1/17   default     inactive
-    1    1/18   default     inactive
-    1    1/19   default     inactive
-    1    1/20   default     inactive
     1    1/21   default     inactive
     1    1/22   default     inactive
     1    1/23   default     inactive
@@ -57,13 +47,23 @@
    10    1/1    default   forwarding
    20    1/2    default   forwarding
    30    1/3    default     inactive
-   30    1/4    default   forwarding
+   30    1/4    default     inactive
    30    1/5    default     inactive
    30    1/6    default     inactive
    40    1/7    default     inactive
    40    1/8    default     inactive
-   50    1/9    default     inactive
+   50    1/9    default   forwarding
    50    1/10   default     inactive
+   50    1/11   default     inactive
+   50    1/12   default     inactive
+   50    1/13   default     inactive
+   50    1/14   default     inactive
+   50    1/15   default     inactive
+   50    1/16   default     inactive
+   50    1/17   default     inactive
+   50    1/18   default     inactive
+   50    1/19   default     inactive
+   50    1/20   default     inactive
    99    1/47   default     inactive
 
 -> show interfaces status
@@ -74,12 +74,12 @@ Port           (Mbps)         Type   (Mbps)         Mode   LinkUpDown
  1/1   Enable    100   Full    NA      Auto   Auto    NA      -  
  1/2   Enable    100   Full    NA      Auto   Auto    NA      -  
  1/3   Enable    -      -      -       Auto   Auto    NA      -  
- 1/4   Enable    100   Full    NA      Auto   Auto    NA      -  
+ 1/4   Enable    -      -      -       Auto   Auto    NA      -  
  1/5   Enable    -      -      -       Auto   Auto    NA      -  
  1/6   Enable    -      -      -       Auto   Auto    NA      -  
  1/7   Enable    -      -      -       Auto   Auto    NA      -  
  1/8   Enable    -      -      -       Auto   Auto    NA      -  
- 1/9   Enable    -      -      -       Auto   Auto    NA      -  
+ 1/9   Enable    100   Full    NA      Auto   Auto    NA      -  
  1/10  Enable    -      -      -       Auto   Auto    NA      -  
  1/11  Enable    -      -      -       Auto   Auto    NA      -  
  1/12  Enable    -      -      -       Auto   Auto    NA      -  
