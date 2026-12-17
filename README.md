@@ -10,7 +10,6 @@ Ce dossier documente la configuration et la sécurisation du switch Alcatel-Luce
 
 ```
 Documentation_Switch_OS640-P48L/
-├── README.md
 ├── Justification.md
 ├── 01_Infrastructure/
 │   ├── Infrastructure.txt
