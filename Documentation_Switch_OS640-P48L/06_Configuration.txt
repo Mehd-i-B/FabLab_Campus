@@ -1,4 +1,4 @@
-=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 09:32:28 =~=~=~=~=~=~=~=~=~=~=~=
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 12:08:34 =~=~=~=~=~=~=~=~=~=~=~=
 
 -> show configuration status
 File configuration: none scheduled
@@ -7,7 +7,7 @@ Error file limit: 1
 Running configuration and saved configuration are identical
 
 
--> write tem rminal
+-> write terminal 
 ! Stack Manager :
 ! Chassis :
 system timezone CET
@@ -30,6 +30,16 @@ vlan 40 port default 1/8
 vlan 50 enable name "VISITEURS"
 vlan 50 port default 1/9
 vlan 50 port default 1/10
+vlan 50 port default 1/11
+vlan 50 port default 1/12
+vlan 50 port default 1/13
+vlan 50 port default 1/14
+vlan 50 port default 1/15
+vlan 50 port default 1/16
+vlan 50 port default 1/17
+vlan 50 port default 1/18
+vlan 50 port default 1/19
+vlan 50 port default 1/20
 vlan 99 enable name "MGMT"
 vlan 99 port default 1/47
 ! VLAN SL:
@@ -59,10 +69,14 @@ policy network group ADMIN_PC  192.168.99.10
 policy network group INTERNE  192.168.10.0 mask 255.255.255.0 192.168.20.0 mask 255.255.255.0 192.168.30.0 mask 255.255.255.0 192.168.40.0 mask 255.255.255.0 192.168.99.0 mask 255.255.255.0  
 policy condition C_ADMIN_ALL destination ip 192.168.99.2 
 policy condition C_ADMIN_OK source network group ADMIN_PC destination ip 192.168.99.2 
+policy condition C_VISITEUR_DNS source ip 192.168.50.0 mask 255.255.255.0 destination ip 192.168.10.10 destination udp port 53 
+policy condition C_VISITEUR_WEB source ip 192.168.50.0 mask 255.255.255.0 destination ip 192.168.20.10 destination tcp port 443 
 policy condition VISITEURS_VERS_INTERNES source ip 192.168.50.0 mask 255.255.255.0 destination network group INTERNE 
 policy action A_ACCEPT 
 policy action A_DENY disposition deny 
 policy action BLOQUER disposition deny 
+policy rule R_VISITEUR_DNS precedence 210 condition C_VISITEUR_DNS action A_ACCEPT 
+policy rule R_VISITEUR_WEB precedence 200 condition C_VISITEUR_WEB action A_ACCEPT 
 policy rule R_ADMIN_OK precedence 100 condition C_ADMIN_OK action A_ACCEPT 
 policy rule R_ADMIN_DENY precedence 10 condition C_ADMIN_ALL action A_DENY 
 policy rule ISOLER_VISITEURS condition VISITEURS_VERS_INTERNES action BLOQUER 
@@ -81,16 +95,6 @@ ip static-route 0.0.0.0/0 gateway 192.168.99.1 metric 1
 health threshold temperature 78
 ! Interface :
 interfaces 1/10 admin down
-interfaces 1/11 admin down
-interfaces 1/12 admin down
-interfaces 1/13 admin down
-interfaces 1/14 admin down
-interfaces 1/15 admin down
-interfaces 1/16 admin down
-interfaces 1/17 admin down
-interfaces 1/18 admin down
-interfaces 1/19 admin down
-interfaces 1/20 admin down
 interfaces 1/21 admin down
 interfaces 1/22 admin down
 interfaces 1/23 admin down
@@ -136,168 +140,9 @@ ip helper per-vlan only
 ip helper address 192.168.10.10 vlan 30 
 ip helper address 192.168.10.10 vlan 40 
 ip helper address 192.168.10.10 vlan 50 
-ip helper dhcp-snooping vlan 10
 ip helper dhcp-snooping vlan 30
 ip helper dhcp-snooping vlan 50
 ip helper dhcp-snooping binding enable
-ip helper dhcp-snooping port 1/1 trust
-! System service :
-swlog console level info
-! SSH :
-! VRRP :
-! Web :
-! AMAP :
-! Lan  Power :
-! NTP :
-ntp server 192.168.10.10 key 0 version 4 minpoll 6 prefer
-ntp client enable
-! RDP :
-! VLAN STACKING:
-! EFM-OAM :
-! SAA :
-! Loopback-detection :
-loopback-detection enable
-! ERP :
-! TEST-OAM :
-! DHL :
-! LLDP :
-! DHCP Server :
-! Stack Split-Protection Helper :
-! Openflow :
--> show configuration snapshot all
-! Stack Manager :
-! Chassis :
-system timezone CET
-system daylight savings time disable
-! Configuration:
-! VLAN :
-vlan 1 enable name "VLAN 1"
-vlan 10 enable name "SERVEURS-WIN"
-vlan 10 port default 1/1
-vlan 20 enable name "SERVEURS-LINUX"
-vlan 20 port default 1/2
-vlan 30 enable name "POSTES-ATELIER"
-vlan 30 port default 1/3
-vlan 30 port default 1/4
-vlan 30 port default 1/5
-vlan 30 port default 1/6
-vlan 40 enable name "EQUIPEMENTS"
-vlan 40 port default 1/7
-vlan 40 port default 1/8
-vlan 50 enable name "VISITEURS"
-vlan 50 port default 1/9
-vlan 50 port default 1/10
-vlan 99 enable name "MGMT"
-vlan 99 port default 1/47
-! VLAN SL:
-! IP :
-no ip service ftp
-ip service ssh
-no ip service telnet
-ip service udp-relay
-no ip service http
-ip service network-time
-ip service snmp
-ip service secure-http
-ip interface "vlan10" address 192.168.10.1 mask 255.255.255.0 vlan 10 ifindex 1
-ip interface "vlan20" address 192.168.20.1 mask 255.255.255.0 vlan 20 ifindex 2
-ip interface "vlan30" address 192.168.30.1 mask 255.255.255.0 vlan 30 ifindex 3
-ip interface "vlan40" address 192.168.40.1 mask 255.255.255.0 vlan 40 ifindex 4
-ip interface "vlan50" address 192.168.50.1 mask 255.255.255.0 vlan 50 ifindex 5
-ip interface "MGMT" address 192.168.99.2 mask 255.255.255.0 vlan 99 ifindex 6
-! IPMS :
-! AAA :
-aaa authentication ssh "local" 
-user password-size min 6
-! PARTM :
-! 802.1x :
-! QOS :
-policy network group ADMIN_PC  192.168.99.10  
-policy network group INTERNE  192.168.10.0 mask 255.255.255.0 192.168.20.0 mask 255.255.255.0 192.168.30.0 mask 255.255.255.0 192.168.40.0 mask 255.255.255.0 192.168.99.0 mask 255.255.255.0  
-policy condition C_ADMIN_ALL destination ip 192.168.99.2 
-policy condition C_ADMIN_OK source network group ADMIN_PC destination ip 192.168.99.2 
-policy condition VISITEURS_VERS_INTERNES source ip 192.168.50.0 mask 255.255.255.0 destination network group INTERNE 
-policy action A_ACCEPT 
-policy action A_DENY disposition deny 
-policy action BLOQUER disposition deny 
-policy rule R_ADMIN_OK precedence 100 condition C_ADMIN_OK action A_ACCEPT 
-policy rule R_ADMIN_DENY precedence 10 condition C_ADMIN_ALL action A_DENY 
-policy rule ISOLER_VISITEURS condition VISITEURS_VERS_INTERNES action BLOQUER 
-qos apply
-! Policy manager :
-! Session manager :
-session timeout cli 10
-! SNMP :
-! RIP :
-! IPv6 :
-! IP multicast :
-! IPRM :
-ip static-route 0.0.0.0/0 gateway 192.168.99.1 metric 1
-! RIPng :
-! Health monitor :
-health threshold temperature 78
-! Interface :
-interfaces 1/10 admin down
-interfaces 1/11 admin down
-interfaces 1/12 admin down
-interfaces 1/13 admin down
-interfaces 1/14 admin down
-interfaces 1/15 admin down
-interfaces 1/16 admin down
-interfaces 1/17 admin down
-interfaces 1/18 admin down
-interfaces 1/19 admin down
-interfaces 1/20 admin down
-interfaces 1/21 admin down
-interfaces 1/22 admin down
-interfaces 1/23 admin down
-interfaces 1/24 admin down
-interfaces 1/25 admin down
-interfaces 1/26 admin down
-interfaces 1/27 admin down
-interfaces 1/28 admin down
-interfaces 1/29 admin down
-interfaces 1/30 admin down
-interfaces 1/31 admin down
-interfaces 1/32 admin down
-interfaces 1/33 admin down
-interfaces 1/34 admin down
-interfaces 1/35 admin down
-interfaces 1/36 admin down
-interfaces 1/37 admin down
-interfaces 1/38 admin down
-interfaces 1/39 admin down
-interfaces 1/40 admin down
-interfaces 1/41 admin down
-interfaces 1/42 admin down
-interfaces 1/43 admin down
-interfaces 1/44 admin down
-interfaces 1/45 admin down
-interfaces 1/46 admin down
-! Udld :
-! Port Mapping :
-! Link Aggregate :
-! VLAN AGG:
-! 802.1Q :
-! Spanning tree :
-bridge mode 1x1 
-! Bridging :
-! Bridging :
-port-security 1/5 admin-status disable
-port-security 1/5 maximum 2
-port-security 1/7 admin-status enable
-port-security 1/8 admin-status enable
-! Port mirroring :
-! UDP Relay :
-ip helper per-vlan only  
-ip helper address 192.168.10.10 vlan 30 
-ip helper address 192.168.10.10 vlan 40 
-ip helper address 192.168.10.10 vlan 50 
-ip helper dhcp-snooping vlan 10
-ip helper dhcp-snooping vlan 30
-ip helper dhcp-snooping vlan 50
-ip helper dhcp-snooping binding enable
-ip helper dhcp-snooping port 1/1 trust
 ! System service :
 swlog console level info
 ! SSH :
@@ -325,21 +170,21 @@ loopback-detection enable
 
 Listing Directory /flash:
 
--rw       312 Dec 16 09:31 boot.params 
-drw      2048 Dec 16 09:31 certified/
-drw      2048 Dec 16 09:31 working/
--rw     64000 Dec 16 09:31 swlog1.log 
+-rw       312 Dec 17 11:41 boot.params 
+drw      2048 Dec 17 11:41 certified/
+drw      2048 Dec 17 11:41 working/
+-rw     64000 Dec 17 11:54 swlog1.log 
 -rw     64000 Dec 31  2000 swlog2.log 
 -rw        12 Dec 31  2000 boot.slot.cfg 
-drw      2048 Dec 16 09:28 switch/
+drw      2048 Dec 17 12:08 switch/
 drw      2048 Dec 31  2000 network/
 -rw     66402 Dec 31  2000 command.log 
 -rw        20 Dec 31  2000 installed 
 -rw         0 Feb 28  2016 excjob.ktrace 
 -rw   1633179 Feb 28  2016 Crash.pmd 
 -rw      4603 Dec 31  1999 config_securisee.cfg 
--rw       237 Dec 31  1999 boot.cfg.1.err 
+-rw       205 Dec 31  1999 boot.cfg.1.err 
 
 	53993472 bytes free
 
--> 
+-> lis   
