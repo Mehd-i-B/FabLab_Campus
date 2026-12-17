@@ -57,5 +57,5 @@ Documentation_Switch_OS640-P48L/
 - **VLAN de gestion dédié (99)** : sépare l'administration du switch du trafic des utilisateurs.
 - **Accès en SSH** : les échanges d'administration sont chiffrés.
 - **Telnet désactivé** : évite la circulation des identifiants en clair.
-- **Ports 10 à 46 désactivés** : empêche le branchement d'un appareil non autorisé sur ces ports.
+- **Ports 21 à 46 désactivés** : empêche le branchement d'un appareil non autorisé sur ces ports.
   
