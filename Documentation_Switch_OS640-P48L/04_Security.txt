@@ -1,4 +1,4 @@
-=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 09:20:00 =~=~=~=~=~=~=~=~=~=~=~=
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 12:01:10 =~=~=~=~=~=~=~=~=~=~=~=
 
 -> show port-security
 
@@ -44,7 +44,7 @@ Port:  1/8
 
  MAC Address        VLAN   TYPE
 -------------------+------+------------
--> show spantree
+-> show sn pantree
   Spanning Tree Path Cost Mode : AUTO
  Vlan STP Status Protocol Priority
 -----+----------+--------+--------------
@@ -55,60 +55,6 @@ Port:  1/8
    40      ON       RSTP   32768 (0x8000)
    50      ON       RSTP   32768 (0x8000)
    99      ON       RSTP   32768 (0x8000)
-
--> show soan   pantree ports
- Vlan  Port  Oper Status  Path Cost  Role    Note
------+------+------------+---------+-------+---------
-    1  1/11       DIS             0    DIS   
-    1  1/12       DIS             0    DIS   
-    1  1/13       DIS             0    DIS   
-    1  1/14       DIS             0    DIS   
-    1  1/15       DIS             0    DIS   
-    1  1/16       DIS             0    DIS   
-    1  1/17       DIS             0    DIS   
-    1  1/18       DIS             0    DIS   
-    1  1/19       DIS             0    DIS   
-    1  1/20       DIS             0    DIS   
-    1  1/21       DIS             0    DIS   
-    1  1/22       DIS             0    DIS   
-    1  1/23       DIS             0    DIS   
-    1  1/24       DIS             0    DIS   
-    1  1/25       DIS             0    DIS   
-    1  1/26       DIS             0    DIS   
-    1  1/27       DIS             0    DIS   
-    1  1/28       DIS             0    DIS   
-    1  1/29       DIS             0    DIS   
-    1  1/30       DIS             0    DIS   
-    1  1/31       DIS             0    DIS   
-    1  1/32       DIS             0    DIS   
-    1  1/33       DIS             0    DIS   
-    1  1/34       DIS             0    DIS   
-    1  1/35       DIS             0    DIS   
-    1  1/36       DIS             0    DIS   
-    1  1/37       DIS             0    DIS   
-    1  1/38       DIS             0    DIS   
-    1  1/39       DIS             0    DIS   
-    1  1/40       DIS             0    DIS   
-    1  1/41       DIS             0    DIS   
-    1  1/42       DIS             0    DIS   
-    1  1/43       DIS             0    DIS   
-    1  1/44       DIS             0    DIS   
-    1  1/45       DIS             0    DIS   
-    1  1/46       DIS             0    DIS   
-    1  1/48       DIS             0    DIS   
-    1  1/49       DIS             0    DIS   
-    1  1/50       DIS             0    DIS   
-   10  1/1       FORW            19   DESG   
-   20  1/2       FORW            19   DESG   
-   30  1/3        DIS             0    DIS   
-   30  1/4        DIS             0    DIS   
-   30  1/5        DIS             0    DIS   
-   30  1/6        DIS             0    DIS   
-   40  1/7        DIS             0    DIS   
-   40  1/8        DIS             0    DIS   
-   50  1/9        DIS             0    DIS   
-   50  1/10       DIS             0    DIS   
-   99  1/47       DIS             0    DIS   
 
 -> show ip service
 
