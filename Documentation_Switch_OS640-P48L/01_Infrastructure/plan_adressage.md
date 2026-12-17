@@ -34,4 +34,4 @@ Projet interdisciplinaire BAC2 2026-2027
 
 ## Ports désactivés
 
-Les ports 10 à 46 sont désactivés.
+Les ports 21 à 46 sont désactivés.
