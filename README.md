@@ -58,4 +58,4 @@ Documentation_Switch_OS640-P48L/
 - **Accès en SSH** : les échanges d'administration sont chiffrés.
 - **Telnet désactivé** : évite la circulation des identifiants en clair.
 - **Ports 10 à 46 désactivés** : empêche le branchement d'un appareil non autorisé sur ces ports.
-- 
+  
