@@ -1,0 +1,169 @@
+<#
+=====================================================================
+ Sauvegarde-WinServ.ps1 - sauvegarde complète de WINSERV_PROJET
+ Domaine : projet.lan   (adapté à l'inventaire du 18/12/2026)
+
+ Usage (PowerShell ADMIN) :
+     .\Sauvegarde-WinServ.ps1 -Dest "E:\"
+
+ E: = un NOUVEAU disque dédié (>= 40 Go). Pas C:, et pas le petit
+ disque DISK_01 de 1,8 Go (trop petit pour l'état système).
+
+ Ce qui est sauvegardé :
+   1. État système (AD + SYSVOL + DNS intégré + registre) via wbadmin
+   2. Export AD : OU, utilisateurs, groupes, membres des GG/GL
+   3. DNS : zones + enregistrements
+   4. DHCP : base complète
+   5. GPO : 4 GPO + rapport HTML + liens (OU)
+   6. Dossiers : C:\Partage, C:\Profils, C:\Scripts, C:\inetpub (droits NTFS gardés)
+   7. Config : partages SMB (+ script pour les recréer), IP, rôles
+   8. Rotation : garde les N dernières sauvegardes
+=====================================================================
+#>
+
+param(
+    [Parameter(Mandatory = $true)][string]$Dest,
+    [string[]]$Dossiers = @("C:\Partage", "C:\Profils", "C:\Scripts", "C:\inetpub"),
+    [int]$Garder = 7
+)
+
+# --- 0. Vérifications -------------------------------------------------
+$estAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole("Administrator")
+if (-not $estAdmin)          { Write-Host "Lance PowerShell en administrateur." -ForegroundColor Red; exit 1 }
+if (-not (Test-Path $Dest))  { Write-Host "Destination introuvable : $Dest" -ForegroundColor Red; exit 1 }
+$lettre = $Dest.Substring(0, 2).ToUpper()
+if ($lettre -eq "C:")        { Write-Host "La destination ne doit pas être C: (même disque que le serveur)." -ForegroundColor Red; exit 1 }
+
+$date   = Get-Date -Format "yyyy-MM-dd_HH-mm"
+$racine = Join-Path $Dest "Sauvegarde_$date"
+"AD", "DNS", "DHCP", "GPO", "Config", "Dossiers" | ForEach-Object {
+    New-Item -ItemType Directory -Path (Join-Path $racine $_) -Force | Out-Null
+}
+$log = Join-Path $racine "sauvegarde.log"
+
+function Log($msg) {
+    $ligne = "{0}  {1}" -f (Get-Date -Format "HH:mm:ss"), $msg
+    Write-Host $ligne
+    Add-Content -Path $log -Value $ligne
+}
+
+Log "=== Début sauvegarde vers $racine ==="
+$libre = [math]::Round((Get-Volume -DriveLetter $lettre[0]).SizeRemaining / 1GB, 1)
+Log "Espace libre sur $lettre : $libre Go"
+if ($libre -lt 20) { Log "ATTENTION : moins de 20 Go libres, l'état système risque d'échouer." }
+
+# --- 1. État système (le plus important : c'est ton AD) ----------------
+Log "[1/8] État système (AD, SYSVOL, DNS intégré, registre)..."
+wbadmin start systemstatebackup "-backupTarget:$lettre" -quiet 2>&1 | Out-File -Append $log
+if ($LASTEXITCODE -eq 0) { Log "État système : OK" }
+else                     { Log "ERREUR wbadmin (code $LASTEXITCODE) - voir le log ci-dessus" }
+
+# --- 2. Export des objets AD -------------------------------------------
+Log "[2/8] Export AD (OU, utilisateurs, groupes, membres)..."
+try {
+    Import-Module ActiveDirectory
+    Get-ADOrganizationalUnit -Filter * |
+        Select-Object Name, DistinguishedName |
+        Export-Csv "$racine\AD\OU.csv" -NoTypeInformation -Encoding UTF8
+
+    Get-ADUser -Filter * -Properties ProfilePath, HomeDirectory, MemberOf, Description |
+        Select-Object SamAccountName, Name, GivenName, Surname, Enabled, ProfilePath, HomeDirectory, Description, DistinguishedName,
+                      @{n = "MemberOf"; e = { $_.MemberOf -join ";" } } |
+        Export-Csv "$racine\AD\utilisateurs.csv" -NoTypeInformation -Encoding UTF8
+
+    Get-ADGroup -Filter * |
+        Select-Object Name, GroupScope, GroupCategory, DistinguishedName |
+        Export-Csv "$racine\AD\groupes.csv" -NoTypeInformation -Encoding UTF8
+
+    # Qui est dans quel groupe (surtout tes GG_ / GL_ en AGDLP)
+    Get-ADGroup -Filter * | ForEach-Object {
+        $g = $_.Name
+        Get-ADGroupMember $g -ErrorAction SilentlyContinue |
+            Select-Object @{n = "Groupe"; e = { $g } }, SamAccountName, objectClass
+    } | Export-Csv "$racine\AD\membres_groupes.csv" -NoTypeInformation -Encoding UTF8
+    Log "Export AD : OK"
+} catch { Log "ERREUR export AD : $_" }
+
+# --- 3. DNS ------------------------------------------------------------
+Log "[3/8] Sauvegarde DNS..."
+try {
+    Get-DnsServerZone | Export-Clixml "$racine\DNS\zones.xml"
+    Get-DnsServerZone | Where-Object { -not $_.IsAutoCreated -and $_.ZoneName -ne "TrustAnchors" } | ForEach-Object {
+        $z = $_.ZoneName
+        Get-DnsServerResourceRecord -ZoneName $z | Export-Clixml "$racine\DNS\enregistrements_$z.xml"
+    }
+    Get-DnsServerForwarder | Export-Clixml "$racine\DNS\forwarders.xml"
+    Log "DNS : OK"
+} catch { Log "ERREUR DNS : $_" }
+
+# --- 4. DHCP -----------------------------------------------------------
+Log "[4/8] Sauvegarde DHCP..."
+try {
+    Backup-DhcpServer -Path "$racine\DHCP"
+    Log "DHCP : OK"
+} catch { Log "ERREUR DHCP : $_" }
+
+# --- 5. GPO ------------------------------------------------------------
+Log "[5/8] Sauvegarde des GPO..."
+try {
+    Import-Module GroupPolicy
+    Backup-GPO -All -Path "$racine\GPO" | Out-Null
+    Get-GPOReport -All -ReportType Html -Path "$racine\GPO\rapport_GPO.html"
+
+    # Les liens GPO <-> OU ne sont pas dans Backup-GPO : on les exporte à part
+    $cibles = @((Get-ADDomain).DistinguishedName) +
+              @(Get-ADOrganizationalUnit -Filter * | Select-Object -ExpandProperty DistinguishedName)
+    $cibles | ForEach-Object {
+        $t = $_
+        (Get-GPInheritance -Target $t).GpoLinks |
+            Select-Object @{n = "Cible"; e = { $t } }, DisplayName, Enabled, Enforced, Order
+    } | Export-Csv "$racine\GPO\liens_GPO.csv" -NoTypeInformation -Encoding UTF8
+    Log "GPO : OK"
+} catch { Log "ERREUR GPO : $_" }
+
+# --- 6. Dossiers (données + droits NTFS) -------------------------------
+Log "[6/8] Copie des dossiers (droits NTFS conservés)..."
+foreach ($d in $Dossiers) {
+    if (Test-Path $d) {
+        $nom   = ($d -replace '[:\\]', '_').Trim('_')
+        $cible = Join-Path "$racine\Dossiers" $nom
+        robocopy $d $cible /E /COPYALL /XJ /R:1 /W:1 /NFL /NDL /NP /LOG+:$log | Out-Null
+        if ($LASTEXITCODE -ge 8) { Log "ERREUR robocopy sur $d (code $LASTEXITCODE)" }
+        else                     { Log "Copié : $d" }
+        # Export des ACL NTFS en plus (restaurable avec icacls /restore)
+        icacls $d /save "$racine\Config\acl_$nom.txt" /t /c | Out-Null
+    } else {
+        Log "Dossier introuvable (ignoré) : $d"
+    }
+}
+
+# --- 7. Config : partages, IP, rôles -----------------------------------
+Log "[7/8] Sauvegarde de la config..."
+try {
+    Get-SmbShare | Export-Clixml "$racine\Config\partages.xml"
+
+    # Script qui recrée les partages avec leurs droits
+    Get-SmbShare | Where-Object { -not $_.Special -and $_.Name -notin @("NETLOGON", "SYSVOL") } | ForEach-Object {
+        $n = $_.Name
+        "New-SmbShare -Name '$n' -Path '$($_.Path)'"
+        Get-SmbShareAccess -Name $n | ForEach-Object {
+            "Grant-SmbShareAccess -Name '$n' -AccountName '$($_.AccountName)' -AccessRight $($_.AccessRight) -Force"
+        }
+    } | Out-File "$racine\Config\recreer_partages.ps1" -Encoding UTF8
+
+    ipconfig /all                         | Out-File "$racine\Config\ipconfig_all.txt"
+    systeminfo                            | Out-File "$racine\Config\systeminfo.txt"
+    Get-WindowsFeature | Where-Object Installed | Out-File "$racine\Config\roles_installes.txt"
+    Get-WBPolicy                          | Out-File "$racine\Config\politique_WSB.txt"
+    Log "Config : OK"
+} catch { Log "ERREUR config : $_" }
+
+# --- 8. Rotation -------------------------------------------------------
+Log "[8/8] Nettoyage (on garde les $Garder dernières sauvegardes)..."
+Get-ChildItem $Dest -Directory -Filter "Sauvegarde_*" |
+    Sort-Object Name -Descending |
+    Select-Object -Skip $Garder |
+    ForEach-Object { Remove-Item $_.FullName -Recurse -Force; Log "Supprimé : $($_.Name)" }
+
+Log "=== Sauvegarde terminée ==="
+Write-Host "`nSauvegarde terminée -> $racine" -ForegroundColor Green
