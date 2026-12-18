@@ -1,0 +1,66 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 09:07:35 =~=~=~=~=~=~=~=~=~=~=~=
+
+-> show system
+System:
+  Description:  Alcatel-Lucent OS6450-P48L 6.6.5.77.R02 Service Release, April 20, 2015.,
+  Object ID:    1.3.6.1.4.1.6486.800.1.1.2.1.12.1.13,
+  Up Time:      0 days 1 hours 26 minutes and 14 seconds,
+  Contact:      Alcatel-Lucent, http://alcatel-lucent.com/wps/portal/enterprise,
+  Name:         vxTarget,
+  Location:     Unknown,
+  Services:     72,
+  Date & Time:  WED DEC 16 2026  09:07:41 (CET)
+
+Flash Space:
+    Primary CMM:
+      Available (bytes):  53993472,
+      Comments         :  None
+
+-> show chassis
+
+Chassis 1
+  Model Name:                    OS6450-P48L,
+  Description:                   Chassis,
+  Part Number:                   903428-90,
+  Hardware Revision:             04,
+  Serial Number:                 R4583514,
+  Manufacture Date:              NOV 09 2014,
+  Admin Status:                  POWER ON,
+  Operational Status:            UP,
+  Number Of Resets:              52
+  MAC Address:                   e8:e7:32:ea:b2:0e,
+
+
+-> show hardware info
+CPU Type                          : Marvell Feroceon,
+Flash Manufacturer                : Micron Technology, Inc.,
+Flash size                        : 134217728 bytes (128 MB),
+RAM Manufacturer                  : Nanya Technology,
+RAM size                          : 268435456 bytes (256 MB),
+Miniboot Version                  : 6.6.4.54.R01,
+Product ID Register               : 07
+Hardware Revision Register        : 30
+FPGA Revision Register            : 11
+
+-> show microcode
+   Package           Release       Size     Description
+-----------------+---------------+--------+-----------------------------------
+KFbase.img        6.6.5.77.R02    16787334 Alcatel-Lucent Base Software
+KFos.img          6.6.5.77.R02     2589355 Alcatel-Lucent OS
+KFeni.img         6.6.5.77.R02     5795253 Alcatel-Lucent NI software
+KFsecu.img        6.6.5.77.R02      610980 Alcatel-Lucent Security Management
+KFdiag.img        6.6.4.178.R01    2327149 Alcatel-Lucent Diagnostic Software
+
+
+-> show running-directory
+
+CONFIGURATION STATUS
+   Running CMM              : PRIMARY,
+   CMM Mode                 : MONO CMM,
+   Current CMM Slot         : 1,
+   Running configuration    : WORKING,
+   Certify/Restore Status   : CERTIFIED
+SYNCHRONIZATION STATUS
+   Running Configuration    : SYNCHRONIZED,
+
+-> 

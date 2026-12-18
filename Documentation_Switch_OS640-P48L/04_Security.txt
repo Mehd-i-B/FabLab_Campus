@@ -1,0 +1,130 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 12:01:10 =~=~=~=~=~=~=~=~=~=~=~=
+
+-> show port-security
+
+Legend: Mac Address: * = Duplicate Static
+        Mac Address: # = Pseudo Static
+
+
+Port:  1/5 
+ Operation Mode   :               DISABLED,
+ Max MAC bridged  :                      2,
+ Trap Threshold   :               DISABLED,
+ Max MAC filtered :                      5,
+ Low MAC Range    :      00:00:00:00:00:00,
+ High MAC Range   :      ff:ff:ff:ff:ff:ff,
+ Violation        :               RESTRICT,
+ Violating MAC    :                   NULL
+
+ MAC Address        VLAN   TYPE
+-------------------+------+------------
+
+Port:  1/7 
+ Operation Mode   :                ENABLED,
+ Max MAC bridged  :                      1,
+ Trap Threshold   :               DISABLED,
+ Max MAC filtered :                      5,
+ Low MAC Range    :      00:00:00:00:00:00,
+ High MAC Range   :      ff:ff:ff:ff:ff:ff,
+ Violation        :               RESTRICT,
+ Violating MAC    :                   NULL
+
+ MAC Address        VLAN   TYPE
+-------------------+------+------------
+
+Port:  1/8 
+ Operation Mode   :                ENABLED,
+ Max MAC bridged  :                      1,
+ Trap Threshold   :               DISABLED,
+ Max MAC filtered :                      5,
+ Low MAC Range    :      00:00:00:00:00:00,
+ High MAC Range   :      ff:ff:ff:ff:ff:ff,
+ Violation        :               RESTRICT,
+ Violating MAC    :                   NULL
+
+ MAC Address        VLAN   TYPE
+-------------------+------+------------
+-> show sn pantree
+  Spanning Tree Path Cost Mode : AUTO
+ Vlan STP Status Protocol Priority
+-----+----------+--------+--------------
+    1      ON       RSTP   32768 (0x8000)
+   10      ON       RSTP   32768 (0x8000)
+   20      ON       RSTP   32768 (0x8000)
+   30      ON       RSTP   32768 (0x8000)
+   40      ON       RSTP   32768 (0x8000)
+   50      ON       RSTP   32768 (0x8000)
+   99      ON       RSTP   32768 (0x8000)
+
+-> show ip service
+
+  Name                   Port   Status  
+----------------------+-------+---------
+  ftp                      21   disabled
+  ssh                      22   enabled 
+  telnet                   23   disabled
+  udp-relay                67   enabled 
+  http                     80   disabled
+  network-time            123   enabled 
+  snmp                    161   enabled 
+  secure-http             443   enabled 
+
+-> show session config
+Cli Default Prompt               = -> ,
+Cli Banner File Name             = ,
+Cli Inactivity Timer in minutes  = 10,
+Ftp Banner File Name             = ,
+Ftp Inactivity Timer in minutes  = 4,
+Http Inactivity Timer in minutes = 4,
+Http Banner File Name            = ,
+Login Timer in seconds           = 55,
+Maximum number of Login Attempts = 3,
+Console shell status             = enable
+
+-> show user
+User name = admin,
+  Password expiration     = None,
+  Password allow to be modified date     = None,
+  Account lockout     = None,
+  Password bad attempts     = 0,
+  Read Only for domains   = None,
+  Read/Write for domains  = All ,
+  Snmp allowed     = NO,
+  Console-Only    = Disabled
+User name = default (*),
+  Password expiration     = None,
+  Password allow to be modified date     = None,
+  Account lockout     = None,
+  Password bad attempts     = 0,
+  Read Only for domains   = None,
+  Read/Write for domains  = None,
+  Snmp allowed     = NO,
+  Console-Only    = Disabled,
+(*)Note:
+  The default user is not an active user account.
+  It constains the default user account settings,
+  for new user accounts.
+
+
+-> show aaa authentication
+Service type = Default
+  Authentication = denied
+Service type = Console
+  Authentication = Use Default,
+  Authentication = denied
+Service type = Telnet
+  Authentication = Use Default,
+  Authentication = denied
+Service type = Ftp
+  Authentication = Use Default,
+  Authentication = denied
+Service type = Http
+  Authentication = Use Default,
+  Authentication = denied
+Service type = Snmp
+  Authentication = Use Default,
+  Authentication = denied
+Service type = Ssh
+  1st authentication server  = local
+
+-> 
