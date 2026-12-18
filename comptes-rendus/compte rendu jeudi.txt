@@ -1,1 +1,0 @@
-Jeudi, j'ai lu la documentation du code fournie par mes collègues, au cas où on m'interrogerait dessus. Je n'ai malheureusement pas pu progresser plus sur mon système d'authentification PHP. Lors de mon interrogation sur mon code, j'ai été aisément capable de répondre aux questions sur les fonctions que j'ai utilisées.
